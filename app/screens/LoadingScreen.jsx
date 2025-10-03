@@ -1,23 +1,7 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { View, Text, ActivityIndicator, StyleSheet, Image } from "react-native";
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../firebase/config"; // make sure this path is correct
 
-export default function LoadingScreen({ navigation }: any) {
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        // ✅ User is signed in → go Home
-        navigation.replace("Home");
-      } else {
-        // ❌ No user → go Login
-        navigation.replace("Login");
-      }
-    });
-
-    return unsubscribe; // cleanup listener
-  }, []);
-
+export default function LoadingScreen() {
   return (
     <View style={styles.container}>
       <Image source={require("../assets/logo.png")} style={styles.logo} />

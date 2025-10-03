@@ -1,18 +1,23 @@
-// app/firebase/config.ts
-import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+// For demo purposes, we'll use mock authentication
+// In production, replace this with real Firebase configuration
 
-// 🔥 Replace with your actual Firebase project settings from Firebase Console
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
+// Import mock authentication
+export { auth } from './mockAuth';
+
+// Mock Firestore for demo
+export const db = {
+  collection: (name: string) => ({
+    add: (data: any) => Promise.resolve({ id: `mock_${Date.now()}` }),
+    doc: (id: string) => ({
+      get: () => Promise.resolve({ exists: false, data: () => null }),
+      set: (data: any) => Promise.resolve(),
+      update: (data: any) => Promise.resolve(),
+      delete: () => Promise.resolve()
+    })
+  })
 };
 
-const app = initializeApp(firebaseConfig);
-
-// ✅ Export auth so you can import in other screens
-export const auth = getAuth(app);
+// Mock Firebase app
+export default {
+  name: 'mock-firebase-app'
+};

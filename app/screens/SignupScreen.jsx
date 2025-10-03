@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from "react-native";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase/config"; // ✅ adjust path if needed
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Image } from "react-native";
+import { auth } from "../firebase/config";
 
-export default function SignupScreen({ navigation }: any) {
+export default function SignupScreen({ navigation }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -14,15 +13,16 @@ export default function SignupScreen({ navigation }: any) {
     }
 
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      navigation.replace("Home"); // ✅ Go to Home if success
-    } catch (error: any) {
+      await auth.createUserWithEmailAndPassword(email, password);
+      // Navigation will be handled by AuthNavigator automatically
+    } catch (error) {
       Alert.alert("Signup Failed", error.message);
     }
   };
 
   return (
     <View style={styles.container}>
+      <Image source={require('../assets/logo.png')} style={styles.logo} resizeMode="contain" />
       <Text style={styles.title}>Signup</Text>
 
       <TextInput
@@ -53,9 +53,10 @@ export default function SignupScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: "center", padding: 20, backgroundColor: "#fff" },
+  logo: { width: 120, height: 120, alignSelf: 'center', marginBottom: 12 },
   title: { fontSize: 28, fontWeight: "700", marginBottom: 20, textAlign: "center" },
   input: { borderWidth: 1, borderColor: "#ccc", padding: 10, borderRadius: 8, marginBottom: 12 },
-  button: { backgroundColor: "#0ea5a4", padding: 12, borderRadius: 8, alignItems: "center", marginTop: 8 },
+  button: { backgroundColor: "#0ea5a4", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center", marginTop: 8, alignSelf: 'center', minWidth: 160 },
   buttonText: { color: "#fff", fontWeight: "600" },
   link: { color: "#1d4ed8", marginTop: 12, textAlign: "center" },
 });
