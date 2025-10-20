@@ -51,50 +51,52 @@ export default function LoginScreen({ navigation }) {
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
-    padding: 20,
-    backgroundColor: "#fff",
+    alignItems: "center", 
+    backgroundColor: "#f9f6f6ff",
   },
   logo: {
-    width: 120,
-    height: 120,
+    width: 90,
+    height: 90,
     alignSelf: 'center',
-    marginBottom: 12,
+    marginBottom: 10,
+    borderRadius: 45,
   },
   title: {
-    fontSize: 28,
+    fontSize: 22,
     fontWeight: "700",
-    marginBottom: 20,
+    marginBottom: 16,
     textAlign: "center",
   },
   input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
+    width: 300,           
+    borderColor: "#101012ff",
+    borderWidth: 2,
     padding: 10,
     borderRadius: 8,
     marginBottom: 12,
+    fontSize: 14,
   },
   button: {
-    backgroundColor: "#e63946",
+    width: 300,             
+    backgroundColor: "#2969a1ff",
     paddingVertical: 10,
-    paddingHorizontal: 16,
     borderRadius: 8,
     alignItems: "center",
     marginTop: 8,
-    alignSelf: 'center',
-    minWidth: 160,
   },
   buttonText: {
-    color: "#fff",
+    color: "#f2efefff",
     fontWeight: "600",
+    fontSize: 16,
   },
   link: {
-    color: "#1d4ed8",
+    color: "#0c0e15ff",
     marginTop: 12,
     textAlign: "center",
+    fontSize: 14,
   },
 });

@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "jsx": "react-native",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "target": "esnext",
     "module": "esnext",
     "lib": [
@@ -15,10 +15,8 @@
     "forceConsistentCasingInFileNames": true
   },
   "include": [
-    "node_modules/@types",
-    "App.tsx",
-    "screens/**/*",
-    "components/**/*"
+    "App.js",
+    "app/**/*"
   ],
   "extends": "expo/tsconfig.base"
 }

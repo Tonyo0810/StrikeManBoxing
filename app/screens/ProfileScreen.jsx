@@ -20,16 +20,24 @@ export default function ProfileScreen({ navigation }) {
       
       <View style={styles.statsContainer}>
         <View style={styles.statItem}>
-          <Text style={styles.statNumber}>0</Text>
-          <Text style={styles.statLabel}>Workouts</Text>
+          <Text style={styles.statNumber}>59</Text>
+          <Text style={styles.statLabel}>Match</Text>
+        </View>
+        <View style={styles.statItem}>
+          <Text style={styles.statNumber}>59</Text>
+          <Text style={styles.statLabel}>Win</Text>
+        </View>
+        <View style={styles.statItem}>
+          <Text style={styles.statNumber}>50</Text>
+          <Text style={styles.statLabel}>Win by KO</Text>
         </View>
         <View style={styles.statItem}>
           <Text style={styles.statNumber}>0</Text>
-          <Text style={styles.statLabel}>Punches</Text>
+          <Text style={styles.statLabel}>Lose</Text>
         </View>
         <View style={styles.statItem}>
           <Text style={styles.statNumber}>0</Text>
-          <Text style={styles.statLabel}>Calories</Text>
+          <Text style={styles.statLabel}>Draw</Text>
         </View>
       </View>
 
@@ -43,54 +51,63 @@ export default function ProfileScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
+    justifyContent: "flex-start",
     alignItems: "center",
     backgroundColor: "#fff",
-    padding: 20,
+    paddingTop: 40,
   },
   logo: {
-    width: 100,
-    height: 100,
-    resizeMode: "contain",
-    marginBottom: 20,
+    width: 90,
+    height: 90,
+    resizeMode: "cover",
+    marginBottom: 10,
+    borderRadius: 50,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: "bold",
-    marginBottom: 10,
+    marginBottom: 5,
     textAlign: "center",
-    color: "#e63946",
+    color: "#110f0fff",
   },
   subtitle: {
-    fontSize: 16,
-    marginBottom: 40,
+    fontSize: 14,
+    marginBottom: 20,
     textAlign: "center",
-    color: "#666",
+    color: "#060505ff",
   },
   statsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-around",
     width: "100%",
-    marginBottom: 40,
+    alignItems: "center",
+    marginBottom: 20,
+  },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-evenly",
+    width: "90%",
+    marginBottom: 10,
   },
   statItem: {
     alignItems: "center",
+    width: "30%",
   },
   statNumber: {
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: "bold",
-    color: "#e63946",
+    color: "#b21919ff",
   },
   statLabel: {
-    fontSize: 14,
-    color: "#666",
-    marginTop: 5,
+    fontSize: 12,
+    color: "#0b0b0bff",
+    textAlign: "center",
+    marginTop: 10,
   },
   logoutButton: {
-    backgroundColor: "#e63946",
+    backgroundColor: "#119febff",
     paddingHorizontal: 30,
     paddingVertical: 12,
     borderRadius: 8,
+    marginTop: 20,
   },
   logoutButtonText: {
     color: "#fff",

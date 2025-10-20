@@ -366,6 +366,151 @@ export default function TwoPlayerBoxingScreen({ navigation }) {
     );
   };
 
+// More realistic boxer made with simple shapes
+const BoxerFigure = ({ stance, action, reaction, playerName, isPlayer1 }) => {
+  const getContainerStyle = () => {
+    const base = {
+      width: 140,
+      height: 170,
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+      margin: 10,
+    };
+    switch (stance) {
+      case 'punching':
+        return { ...base, transform: [{ scale: 1.05 }] };
+      case 'blocking':
+        return { ...base, transform: [{ translateY: -6 }] };
+      case 'dodging_up':
+        return { ...base, transform: [{ translateY: -16 }] };
+      case 'dodging_down':
+        return { ...base, transform: [{ translateY: 12 }] };
+      case 'knocked_out':
+        return { ...base, transform: [{ rotate: isPlayer1 ? '12deg' : '-12deg' }] };
+      default:
+        return base;
+    }
+  };
+
+  const isPunching = stance === 'punching';
+  const isBlocking = stance === 'blocking';
+  const punchDirection = isPlayer1 ? 1 : -1; // towards center
+
+  // Theming per player (colors/patterns)
+  const theme = isPlayer1
+    ? { skin: '#F0C9A9', glove: '#4FC3F7', shorts: '#F4C430', waistband: '#8D6E63' }
+    : { skin: '#E6C29B', glove: '#1E88E5', shorts: '#D32F2F', waistband: '#FFFFFF' };
+
+  // Determine glove transforms based on punch type
+  const leftGloveStyle = [];
+  const rightGloveStyle = [];
+
+  if (isPunching) {
+    switch (action) {
+      case 'jab':
+        // Lead hand extends straight (left for P1, right for P2)
+        if (isPlayer1) {
+          leftGloveStyle.push({ transform: [{ translateX: 26 * punchDirection }] });
+        } else {
+          rightGloveStyle.push({ transform: [{ translateX: 26 * punchDirection }] });
+        }
+        break;
+      case 'hook':
+        if (isPlayer1) {
+          leftGloveStyle.push({ transform: [{ translateX: 18 * punchDirection }, { rotate: '-25deg' }] });
+        } else {
+          rightGloveStyle.push({ transform: [{ translateX: 18 * punchDirection }, { rotate: '25deg' }] });
+        }
+        break;
+      case 'uppercut':
+        if (isPlayer1) {
+          leftGloveStyle.push({ transform: [{ translateX: 14 * punchDirection }, { translateY: -10 }] });
+        } else {
+          rightGloveStyle.push({ transform: [{ translateX: 14 * punchDirection }, { translateY: -10 }] });
+        }
+        break;
+      default:
+        // generic punch
+        if (isPlayer1) leftGloveStyle.push({ transform: [{ translateX: 16 * punchDirection }] });
+        else rightGloveStyle.push({ transform: [{ translateX: 16 * punchDirection }] });
+    }
+  }
+
+  return (
+    <View style={getContainerStyle()}>
+      {/* Visuals flipped for Player 2 so both face center */}
+      <View style={[styles.boxerVisual, !isPlayer1 && { transform: [{ scaleX: -1 }] }]}> 
+      {/* Health area spacing handled by parent */}
+      {/* Head */}
+      <View style={[styles.boxerHead, { backgroundColor: theme.skin }] }>
+        <View style={styles.boxerFaceRow}>
+          <View style={styles.boxerEye} />
+          <View style={styles.boxerEye} />
+        </View>
+        <View style={styles.boxerMouth} />
+      </View>
+
+      {/* Neck */}
+      <View style={[styles.boxerNeck, { backgroundColor: theme.skin }]} />
+
+      {/* Shoulders */}
+      <View style={[styles.boxerShoulders, { backgroundColor: theme.waistband }]} />
+
+      {/* Torso */}
+      <View style={[styles.boxerTorso, { backgroundColor: '#2E7D32' }]} />
+
+      {/* Arms + Gloves */}
+      <View style={styles.boxerArmsRow}>
+        <View style={[styles.boxerArm, { backgroundColor: theme.skin }, isBlocking && { transform: [{ rotate: '-35deg' }] }]} />
+        <View style={[styles.boxerArm, { backgroundColor: theme.skin }, isBlocking && { transform: [{ rotate: '35deg' }] }]} />
+      </View>
+      <View style={styles.boxerGlovesRow}>
+        <View style={[styles.boxerGlove, { backgroundColor: theme.glove }, ...leftGloveStyle]} />
+        <View style={[styles.boxerGlove, { backgroundColor: theme.glove }, ...rightGloveStyle]} />
+      </View>
+
+      {/* Shorts */}
+      <View style={[styles.boxerShorts, { backgroundColor: theme.shorts }]} />
+      {/* Waistband */}
+      <View style={[styles.boxerWaistband, { backgroundColor: theme.waistband }]} />
+      {/* Decorative stripes for Player 2 shorts */}
+      {!isPlayer1 && (
+        <View style={styles.boxerStripeRow}>
+          <View style={styles.boxerStripe} />
+          <View style={styles.boxerStripe} />
+          <View style={styles.boxerStripe} />
+        </View>
+      )}
+
+      {/* Legs */}
+      <View style={styles.boxerLegsRow}>
+        <View style={[styles.boxerLeg, { backgroundColor: theme.skin }]} />
+        <View style={[styles.boxerLeg, { backgroundColor: theme.skin }]} />
+      </View>
+
+      {/* Boots */}
+      <View style={styles.boxerBootsRow}>
+        <View style={styles.boxerBoot} />
+        <View style={styles.boxerBoot} />
+      </View>
+
+      {/* Ground shadow */}
+      <View style={styles.boxerShadow} />
+      </View>
+
+      {/* Action/Reaction Text */}
+      {action ? <Text style={styles.actionText}>{action.toUpperCase()}!</Text> : null}
+      {reaction === 'hit' ? <Text style={styles.hitText}>💥 HIT!</Text> : null}
+      {reaction === 'dodged' ? <Text style={styles.missText}>❌ DODGED!</Text> : null}
+      {reaction === 'blocking' ? <Text style={styles.blockedText}>🛡️ BLOCKING!</Text> : null}
+      {stance === 'knocked_out' ? <Text style={styles.knockedOutText}>💀 KO!</Text> : null}
+
+      {/* Name */}
+      <Text style={styles.playerNameText}>{playerName}</Text>
+    </View>
+  );
+};
+
   const renderMenu = () => (
     <View style={styles.menuContainer}>
       <Text style={styles.gameTitle}>🥊 Two Player Boxing 🥊</Text>
@@ -418,7 +563,7 @@ export default function TwoPlayerBoxingScreen({ navigation }) {
       {/* Game Area with Stickman Figures */}
       <View style={styles.gameArea}>
         <View style={styles.fightersContainer}>
-          {/* Player 1 Stickman with Health Bar */}
+          {/* Player 1 Boxer with Health Bar */}
           <View style={styles.playerContainer}>
             <View style={styles.playerHealthBar}>
               <Text style={styles.playerHealthLabel}>P1</Text>
@@ -430,7 +575,7 @@ export default function TwoPlayerBoxingScreen({ navigation }) {
               </View>
               <Text style={styles.smallHealthText}>{player1Health}%</Text>
             </View>
-            <StickmanFigure 
+            <BoxerFigure 
               stance={player1Stance}
               action={player1Action}
               reaction={player1Reaction}
@@ -443,7 +588,7 @@ export default function TwoPlayerBoxingScreen({ navigation }) {
             <Text style={styles.vsText}>VS</Text>
           </View>
           
-          {/* Player 2 Stickman with Health Bar */}
+          {/* Player 2 Boxer with Health Bar */}
           <View style={styles.playerContainer}>
             <View style={styles.playerHealthBar}>
               <Text style={styles.playerHealthLabel}>P2</Text>
@@ -455,7 +600,7 @@ export default function TwoPlayerBoxingScreen({ navigation }) {
               </View>
               <Text style={styles.smallHealthText}>{player2Health}%</Text>
             </View>
-            <StickmanFigure 
+            <BoxerFigure 
               stance={player2Stance}
               action={player2Action}
               reaction={player2Reaction}
@@ -766,6 +911,163 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#000",
   },
+  // Boxer styles
+  boxerVisual: {
+    alignItems: 'center',
+  },
+  boxerHead: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#FFDBAC',
+    borderWidth: 2,
+    borderColor: '#000',
+  },
+  boxerFaceRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  boxerEye: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#000',
+  },
+  boxerMouth: {
+    alignSelf: 'center',
+    width: 12,
+    height: 3,
+    backgroundColor: '#000',
+    borderRadius: 2,
+    marginTop: 3,
+  },
+  boxerNeck: {
+    width: 10,
+    height: 6,
+    backgroundColor: '#FFDBAC',
+    borderWidth: 2,
+    borderColor: '#000',
+    marginTop: -2,
+    marginBottom: 2,
+  },
+  boxerShoulders: {
+    width: 60,
+    height: 10,
+    backgroundColor: '#1E88E5',
+    borderTopLeftRadius: 6,
+    borderTopRightRadius: 6,
+    borderWidth: 2,
+    borderColor: '#000',
+  },
+  boxerTorso: {
+    width: 44,
+    height: 48,
+    backgroundColor: '#1E88E5',
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
+    borderBottomLeftRadius: 6,
+    borderBottomRightRadius: 6,
+    borderWidth: 2,
+    borderColor: '#000',
+  },
+  boxerArmsRow: {
+    position: 'absolute',
+    top: 54,
+    width: 120,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 12,
+  },
+  boxerArm: {
+    width: 30,
+    height: 10,
+    backgroundColor: '#FFDBAC',
+    borderWidth: 2,
+    borderColor: '#000',
+    borderRadius: 5,
+  },
+  boxerGlovesRow: {
+    position: 'absolute',
+    top: 54,
+    width: 120,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 4,
+  },
+  boxerGlove: {
+    width: 18,
+    height: 18,
+    backgroundColor: '#E53935',
+    borderRadius: 9,
+    borderWidth: 2,
+    borderColor: '#000',
+  },
+  boxerShorts: {
+    width: 48,
+    height: 22,
+    backgroundColor: '#263238',
+    borderBottomLeftRadius: 6,
+    borderBottomRightRadius: 6,
+    borderWidth: 2,
+    borderColor: '#000',
+    marginTop: 4,
+  },
+  boxerWaistband: {
+    position: 'absolute',
+    top: 106,
+    width: 54,
+    height: 6,
+    borderRadius: 3,
+  },
+  boxerStripeRow: {
+    position: 'absolute',
+    top: 110,
+    width: 48,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 2,
+  },
+  boxerStripe: {
+    width: 6,
+    height: 20,
+    backgroundColor: '#FFFFFF',
+    opacity: 0.8,
+  },
+  boxerLegsRow: {
+    width: 60,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  boxerLeg: {
+    width: 10,
+    height: 28,
+    backgroundColor: '#FFDBAC',
+    borderWidth: 2,
+    borderColor: '#000',
+    borderRadius: 4,
+  },
+  boxerBootsRow: {
+    width: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 2,
+  },
+  boxerBoot: {
+    width: 12,
+    height: 6,
+    backgroundColor: '#212121',
+    borderRadius: 3,
+  },
+  boxerShadow: {
+    width: 80,
+    height: 8,
+    backgroundColor: 'rgba(0,0,0,0.25)',
+    borderRadius: 4,
+    marginTop: 4,
+  },
   stickmanEyes: {
     fontSize: 12,
     fontWeight: "bold",
@@ -793,7 +1095,7 @@ const styles = StyleSheet.create({
   stickmanLegs: {
     flexDirection: "row",
     justifyContent: "space-between",
-    width: 40,
+    width: 1000,
   },
   stickmanLeg: {
     width: 4,

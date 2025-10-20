@@ -21,8 +21,10 @@ const styles = StyleSheet.create({
   logo: {
     width: 120,
     height: 120,
-    resizeMode: "contain",
+    resizeMode: "cover",
     marginBottom: 20,
+    borderRadius: 60,
+    overflow: 'hidden',
   },
   text: {
     fontSize: 24,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { View, Text, TouchableOpacity, StyleSheet, Alert, Dimensions } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Alert, Dimensions, Image } from "react-native";
 import { auth } from "../firebase/config";
 import ImageBackgroundComponent from "./ImageBackground";
 import soundManager from "../utils/soundManager";
@@ -290,6 +290,43 @@ export default function BoxingGameScreen({ navigation }) {
     }
   };
 
+  // Boxer image functions
+  const getPlayerBoxerImage = () => {
+    switch (playerStance) {
+      case 'punching':
+        return { uri: 'https://i.imgur.com/8KjLmN2.png' }; // Punching boxer
+      case 'blocking':
+        return { uri: 'https://i.imgur.com/9LmKjN3.png' }; // Blocking boxer
+      case 'dodging_up':
+        return { uri: 'https://i.imgur.com/7JmKlN4.png' }; // Dodging up boxer
+      case 'dodging_down':
+        return { uri: 'https://i.imgur.com/6ImKjN5.png' }; // Dodging down boxer
+      case 'knocked_out':
+        return { uri: 'https://i.imgur.com/5HmKjN6.png' }; // Knocked out boxer
+      default:
+        return { uri: 'https://i.imgur.com/4GmKjN7.png' }; // Ready stance boxer
+    }
+  };
+
+  const getOpponentBoxerImage = () => {
+    switch (opponentStance) {
+      case 'jab':
+      case 'hook':
+      case 'uppercut':
+        return { uri: 'https://i.imgur.com/3FmKjN8.png' }; // Opponent punching
+      case 'block':
+        return { uri: 'https://i.imgur.com/2EmKjN9.png' }; // Opponent blocking
+      case 'dodge_up':
+        return { uri: 'https://i.imgur.com/1DmKjN0.png' }; // Opponent dodging up
+      case 'dodge_down':
+        return { uri: 'https://i.imgur.com/0CmKjN1.png' }; // Opponent dodging down
+      case 'knocked_out':
+        return { uri: 'https://i.imgur.com/9BmKjN2.png' }; // Opponent knocked out
+      default:
+        return { uri: 'https://i.imgur.com/8AmKjN3.png' }; // Opponent ready stance
+    }
+  };
+
   // Stance style functions
   const getPlayerStanceStyle = () => {
     switch (playerStance) {
@@ -413,7 +450,11 @@ export default function BoxingGameScreen({ navigation }) {
             <Text style={styles.smallHealthText}>{playerHealth}%</Text>
           </View>
           <View style={[styles.fighterBox, getPlayerStanceStyle()]}>
-            <Text style={styles.fighterText}>🥊 YOU</Text>
+            <Image 
+              source={getPlayerBoxerImage()} 
+              style={styles.boxerImage}
+              resizeMode="contain"
+            />
             {punchType && <Text style={styles.punchText}>{punchType.toUpperCase()}!</Text>}
             {playerStance === 'punching' && <Text style={styles.actionText}>PUNCHING!</Text>}
             {playerStance === 'blocking' && <Text style={styles.actionText}>BLOCKING!</Text>}
@@ -439,7 +480,11 @@ export default function BoxingGameScreen({ navigation }) {
             <Text style={styles.smallHealthText}>{opponentHealth}%</Text>
           </View>
           <View style={[styles.fighterBox, getOpponentStanceStyle()]}>
-            <Text style={styles.fighterText}>🥊 OPPONENT</Text>
+            <Image 
+              source={getOpponentBoxerImage()} 
+              style={styles.boxerImage}
+              resizeMode="contain"
+            />
             {opponentAction && <Text style={styles.actionText}>{opponentAction.toUpperCase()}!</Text>}
             {opponentReaction === 'hit' && <Text style={styles.hitText}>💥 HIT!</Text>}
             {opponentReaction === 'miss' && <Text style={styles.missText}>❌ MISS!</Text>}
@@ -750,14 +795,19 @@ const styles = StyleSheet.create({
     textShadowRadius: 2,
   },
   fighterBox: {
-    padding: 20,
+    padding: 15,
     borderRadius: 15,
     alignItems: "center",
     minWidth: 200,
-    minHeight: 120,
+    minHeight: 200,
     justifyContent: "center",
     borderWidth: 3,
     borderColor: "rgba(255, 255, 255, 0.3)",
+  },
+  boxerImage: {
+    width: 120,
+    height: 120,
+    marginBottom: 10,
   },
   fighterText: {
     fontSize: 24,
